@@ -29,17 +29,24 @@ export default function Home() {
 
         // 3. Page Load Hero Entrances
         const heroTl = gsap.timeline();
-        heroTl.from('.hero-title', {
+        heroTl.from('.hero-brand', {
+          opacity: 0,
+          y: 30,
+          duration: 1.2,
+          ease: 'power4.out',
+          delay: 0.2
+        })
+        .from('.hero-title', {
           opacity: 0,
           y: 40,
           duration: 1.4,
           ease: 'power4.out',
-          delay: 0.3
-        })
-        .from('.hero-subtitle', {
+        }, '-=0.9')
+        .from('.hero-meta-item', {
           opacity: 0,
           y: 20,
           duration: 1.2,
+          stagger: 0.15,
           ease: 'power4.out',
         }, '-=1.0')
         .from('.hero-scroll-indicator', {
@@ -184,7 +191,7 @@ export default function Home() {
             toggleActions: 'play none none none'
           },
           opacity: 0,
-          x: -30,
+          x: -35,
           duration: 1.0,
           stagger: 0.15,
           ease: 'power4.out'
@@ -292,18 +299,39 @@ export default function Home() {
 
         {/* Hero Section */}
         <section id="hero" className="hero-section">
-          <div className="container hero-container">
-            <h1 className="hero-title">
-              PRANAV S. RAWAT <br/>
-              <span className="accent-serif">local-first AI systems</span> <br/>
-              &amp; <span className="accent-serif">secure cryptography</span>
-            </h1>
-            <p className="hero-subtitle">
-              Full-Stack Developer &amp; Software Engineer specializing in browser-native AI compilation, client-side cryptography, local-first architectures, and cross-platform mobile systems.
-            </p>
-            <div className="hero-scroll-indicator">
-              <span className="magnetic-target scroll-arrow">↓ Scroll to explore</span>
+          <div className="container hero-grid-layout">
+            
+            <div className="hero-left-col">
+              <span className="hero-brand">PRANAV SINGH RAWAT</span>
+              <h1 className="hero-title">
+                CRAFTING SECURE <br/>
+                <span className="accent-serif">local-first intelligence</span> <br/>
+                &amp; <span className="accent-serif">client cryptography</span>
+              </h1>
             </div>
+
+            <div className="hero-right-col">
+              <div className="hero-meta-item">
+                <span className="meta-label">FOCUS AREA</span>
+                <span className="meta-value">Browser-Native AI, WebGPU Compilation, Client Encryption</span>
+              </div>
+              <div className="hero-meta-item">
+                <span className="meta-label">CREDENTIALS</span>
+                <span className="meta-value">B.Tech IT Candidate / CGPA 9.1</span>
+              </div>
+              <div className="hero-meta-item">
+                <span className="meta-label">LOCATION</span>
+                <span className="meta-value">Pune, Maharashtra, India</span>
+              </div>
+              <div className="hero-actions">
+                <a href="#tech-portfolio" className="hero-btn-primary magnetic-target">Explore Systems ↓</a>
+                <a href="/REsume (1).pdf" download="Pranav_Singh_Rawat_Resume.pdf" className="hero-btn-secondary magnetic-target">CV</a>
+              </div>
+            </div>
+
+          </div>
+          <div className="hero-scroll-indicator">
+            <span className="magnetic-target scroll-arrow">↓ Scroll to compile</span>
           </div>
         </section>
 
@@ -313,10 +341,10 @@ export default function Home() {
           {/* Slide 1: Core Stack Intro */}
           <div className="tech-slide" id="slide-core">
             <div className="slide-content project-glass-card">
-              <span className="slide-num">01 // ARCHITECTURE</span>
-              <h2 className="slide-title">The Interactive <br/><span className="accent-serif">Client Stack</span></h2>
+              <span className="slide-num">01 // CONTEXT</span>
+              <h2 className="slide-title">The Client-First <br/><span className="accent-serif">Architecture</span></h2>
               <p className="slide-desc">
-                Synthesizing cryptographic operations, client-side intelligence, and real-time browser networking. Scroll to inspect the architecture and code for each system.
+                Pioneering client-side computational loops. Synthesizing WebGPU execution, cryptographic handshakes, and offline synchronization structures. Scroll down to inspect the systems.
               </p>
             </div>
           </div>
@@ -325,20 +353,39 @@ export default function Home() {
           <div className="tech-slide" id="slide-nextjs">
             <div className="slide-content project-glass-card anticipate-card">
               <div className="card-glow"></div>
+              
+              {/* Project Metrics Header */}
+              <div className="project-metrics-bar">
+                <div className="metric-item">
+                  <span className="metric-lbl">UI PERFORMANCE</span>
+                  <span className="metric-val">60 FPS</span>
+                </div>
+                <div className="metric-item">
+                  <span className="metric-lbl">MODEL</span>
+                  <span className="metric-val">LLAMA-3.2-1B</span>
+                </div>
+                <div className="metric-item">
+                  <span className="metric-lbl">SYNC CHANNELS</span>
+                  <span className="metric-val">WEBRTC</span>
+                </div>
+              </div>
+
               <div className="project-card-header">
                 <div>
-                  <span className="slide-num">02 // NEXT.JS &amp; WEBGPU</span>
+                  <span className="slide-num">02 // CLIENT-SIDE INTELLIGENCE</span>
                   <h3 className="project-card-title">Sovereign-Intelligence Agent Network</h3>
                 </div>
                 <a href="https://github.com/PranavSinghRawat" target="_blank" className="project-github-link magnetic-target">
                   <span>GitHub ↗</span>
                 </a>
               </div>
+              
               <ul className="project-bullets">
                 <li>Built a browser-native AI chat assistant running Llama-3.2-1B locally via WebGPU, offloading heavy token generation to a background Web Worker to maintain a smooth 60 FPS UI.</li>
                 <li>Developed the CAMP privacy firewall, a local middleware module that redacts names, email addresses, and phone numbers before context tokenization.</li>
                 <li>Implemented direct database synchronization between browsers using WebRTC data channels, securing the discovery phase with signed Ed25519 keys stored securely in IndexedDB.</li>
               </ul>
+              
               <div className="project-tags">
                 <span className="tag">Next.js 16</span>
                 <span className="tag">React 19</span>
@@ -350,24 +397,43 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Slide 3: Smart Learning Planner */}
+          {/* Slide 3: Smart Learning Planner --> */}
           <div className="tech-slide" id="slide-python">
             <div className="slide-content project-glass-card anticipate-card">
               <div className="card-glow"></div>
+
+              {/* Project Metrics Header */}
+              <div className="project-metrics-bar">
+                <div className="metric-item">
+                  <span className="metric-lbl">SCHEDULER</span>
+                  <span className="metric-val">MLP MODEL</span>
+                </div>
+                <div className="metric-item">
+                  <span className="metric-lbl">API ENGINE</span>
+                  <span className="metric-val">GROQ LLAMA-3.3</span>
+                </div>
+                <div className="metric-item">
+                  <span className="metric-lbl">EDITOR</span>
+                  <span className="metric-val">MONACO</span>
+                </div>
+              </div>
+
               <div className="project-card-header">
                 <div>
-                  <span className="slide-num">03 // REACT &amp; NODE.JS</span>
+                  <span className="slide-num">03 // PATTERN RECOGNITION</span>
                   <h3 className="project-card-title">Smart Learning Planner</h3>
                 </div>
                 <a href="https://github.com/PranavSinghRawat" target="_blank" className="project-github-link magnetic-target">
                   <span>GitHub ↗</span>
                 </a>
               </div>
+
               <ul className="project-bullets">
                 <li>Built an AI study planner using a Multi-Layer Perceptron (MLP) model in scikit-learn to prioritize topics based on exam deadlines and user-reported difficulty.</li>
-                <li>Integrated Groq's SDK with Llama 3.3 to build an academic chat assistant that answers student questions and provides real-time feedback.</li>
+                <li>Integrated Groq&apos;s SDK with Llama 3.3 to build an academic chat assistant that answers student questions and provides real-time feedback.</li>
                 <li>Developed a browser-based code compiler window using Monaco Editor, tracking student metrics with Recharts and Framer Motion.</li>
               </ul>
+
               <div className="project-tags">
                 <span className="tag">React.js</span>
                 <span className="tag">Node.js</span>
@@ -379,24 +445,43 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Slide 4: AI Job Search Application */}
+          {/* Slide 4: AI Job Search Application --> */}
           <div className="tech-slide" id="slide-three">
             <div className="slide-content project-glass-card anticipate-card">
               <div className="card-glow"></div>
+
+              {/* Project Metrics Header */}
+              <div className="project-metrics-bar">
+                <div className="metric-item">
+                  <span className="metric-lbl">MOBILE CLIENT</span>
+                  <span className="metric-val">FLUTTER / DART</span>
+                </div>
+                <div className="metric-item">
+                  <span className="metric-lbl">PARSER MODEL</span>
+                  <span className="metric-val">SCIKIT-LEARN</span>
+                </div>
+                <div className="metric-item">
+                  <span className="metric-lbl">SCRAPER</span>
+                  <span className="metric-val">BEAUTIFULSOUP4</span>
+                </div>
+              </div>
+
               <div className="project-card-header">
                 <div>
-                  <span className="slide-num">04 // FLUTTER &amp; PYTHON</span>
+                  <span className="slide-num">04 // AUTOMATION PIPELINES</span>
                   <h3 className="project-card-title">AI-Powered Job Search App</h3>
                 </div>
                 <a href="https://github.com/PranavSinghRawat" target="_blank" className="project-github-link magnetic-target">
                   <span>GitHub ↗</span>
                 </a>
               </div>
+
               <ul className="project-bullets">
                 <li>Developed a cross-platform mobile job-search app in Flutter that queries a Python Flask REST API to scrape live listings from job boards using BeautifulSoup4.</li>
                 <li>Wrote a resume parser using PyPDF2 and python-docx that uses a scikit-learn model to rank job postings by skill relevance.</li>
-                <li>Configured Flask-CORS for secure cross-origin API calls and stored user settings using Flutter's shared_preferences.</li>
+                <li>Configured Flask-CORS for secure cross-origin API calls and stored user settings using Flutter&apos;s shared_preferences.</li>
               </ul>
+
               <div className="project-tags">
                 <span className="tag">Flutter / Dart</span>
                 <span className="tag">Python</span>
@@ -487,7 +572,7 @@ export default function Home() {
               <h2 className="section-title">Academic &amp; <br/><span className="accent-serif">Credentials</span></h2>
             </div>
             
-            {/* Grid of Experience Cards (with Proximity Hover Anticipation) */}
+            {/* Grid of Experience Cards (with Proximity Hover Anticipation) --> */}
             <div className="experience-grid">
               
               <div className="exp-card anticipate-card" id="exp-card-1">
@@ -534,11 +619,11 @@ export default function Home() {
         <section id="contact" className="contact-section">
           <div className="container contact-container">
             <h2 className="contact-title">
-              LET'S BUILD <br/>
+              LET&apos;S BUILD <br/>
               <span className="accent-serif">something secure</span>
             </h2>
             <p className="contact-text">
-              Currently seeking software engineering and developer internships. Let's talk about secure full-stack web and mobile apps.
+              Currently seeking software engineering and developer internships. Let&apos;s talk about secure full-stack web and mobile apps.
             </p>
             <div className="contact-links-grid">
               <a href="mailto:pranavrawat0514@gmail.com" className="contact-link-item magnetic-target">Email</a>

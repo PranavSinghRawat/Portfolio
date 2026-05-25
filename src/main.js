@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Initialize custom interactions
   initCustomCursor();
-  const lenis = initScroller();
+  initScroller();
   initMagneticButtons();
   initHoverAnticipation();
 
